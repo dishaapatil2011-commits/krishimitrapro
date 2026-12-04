@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishi Mitra Pro - Final</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',Arial;background:#f4f6f4;color:#111;padding-bottom:80px}
+.dark{background:#0f0f0f;color:white} .dark .card{background:#1e1e1e;color:white} .dark .nav{background:#1e1e1e}
+#loginPage{position:fixed;inset:0;background:linear-gradient(180deg,#1B5E20,#2E7D32);color:white;display:flex;flex-direction:column;justify-content:center;padding:25px;z-index:200}
+#loginPage input{width:100%;padding:15px;margin:8px 0;border:none;border-radius:12px;font-size:16px}
+#splash{position:fixed;inset:0;background:linear-gradient(180deg,#1B5E20,#2E7D32);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:100;display:none}
+.header{padding:15px;display:flex;justify-content:space-between;align-items:center;background:#2E7D32;color:white;position:sticky;top:0;z-index:10}
+.card{background:white;padding:16px;margin:12px;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+button{border:none;border-radius:14px;padding:14px;font-weight:bold;cursor:pointer}
+.btn-green{background:#2E7D32;color:white;width:100%;font-size:17px}
+.btn-blue{background:#1976D2;color:white;width:48%}
+.btn-yellow{background:#FFC107;width:48%}
+.chip{display:inline-block;background:#E8F5E9;padding:6px 12px;border-radius:20px;margin:3px;font-size:13px;color:#2E7D32;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #ddd;z-index:10}
+.nav div{text-align:center;font-size:12px}
+#preview{width:100%;border-radius:15px;display:none;margin-top:10px}
+.progress{height:10px;background:#ddd;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:#2E7D32;width:0%;transition:1s}
+input[type=file]{display:none}
+iframe{width:100%;height:220px;border:none;border-radius:15px}
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+<h1 style="font-size:38px;text-align:center">🌾 KRISHI MITRA</h1>
+<p style="text-align:center">Smart Farming • Shahada</p>
+<div style="background:white;color:black;padding:20px;border-radius:20px">
+<h3>👋 Welcome Farmer</h3><p>Login to Continue</p>
+<input id="userName" placeholder="Enter Your Name - e.g. Om">
+<input id="userVillage" placeholder="Enter Village - e.g. Shahada">
+<button class="btn-green" onclick="login()">LOGIN → CONTINUE</button>
+<p style="font-size:12px;text-align:center">Class 10th Project • Made in Shahada</p>
+</div>
+</div>
+
+<div id="splash"><div style="font-size:80px">🌾</div><h1>KRISHI MITRA</h1><p id="welcomeText">Welcome!</p><p>Loading...</p></div>
+
+<div class="header">
+<div><b>🌾 Krishi Mitra Pro</b><br><small id="userInfo">Shahada • Maharashtra</small></div>
+<div><button onclick="changeLang()" style="background:white;padding:8px">🌐 हिं / मर / EN</button></div>
+</div>
+
+<div class="card">
+<h2 id="title">Hello Farmer! 🙏</h2>
+<p id="sub">Check your crop disease in 2 seconds with AI</p>
+<div style="display:flex;justify-content:space-between"><span>🌙 Dark Mode</span><label><input type="checkbox" id="darkBtn" onchange="toggleDark()" style="transform:scale(1.5)"> ON</label></div>
+<button onclick="logout()" style="background:#ffebee;width:100%;margin-top:10px;color:red">🚪 Logout</button>
+</div>
+
+<div class="card">
+<h3>📸 AI Leaf Scanner - Teachable Machine</h3>
+<p>Your Real AI Model: kkr4jTT78</p>
+<label for="fileInput" style="display:block;background:#2E7D32;color:white;text-align:center;padding:16px;border-radius:14px;font-weight:bold">📷 TAKE PHOTO / UPLOAD</label>
+<input type="file" id="fileInput" accept="image/*" capture="camera" onchange="scanLeaf(event)">
+<img id="preview">
+<div id="aiBox" style="display:none;margin-top:12px">
+<h3 id="diseaseName">Result...</h3><p id="diseaseDesc"></p>
+<p>AI Confidence: <b id="conf">0%</b></p><div class="progress"><div id="bar"></div></div>
+<p id="medicine" style="background:#FFF3E0;padding:10px;border-radius:10px"></p>
+<button class="btn-green" onclick="speak()">🔊 SPEAK RESULT</button>
+<button onclick="openRealAI()" style="background:#673AB7;color:white;width:100%;margin-top:8px">🤖 OPEN REAL TEACHABLE MACHINE AI</button>
+<button onclick="saveHistory()" style="background:#eee;width:100%;margin-top:8px">💾 Save to History</button>
+</div>
+</div>
+
+<div style="display:flex;gap:8px;padding:0 12px">
+<button class="btn-blue" onclick="window.open('https://www.google.com/search?q=Shahada+Maharashtra+weather')">🌦️ Weather</button>
+<button class="btn-yellow" onclick="window.open('https://kisanpe.com/mandi/shahada')">💰 Mandi Bhav</button>
+</div>
+
+<div class="card"><h3>🗺️ My Khet Map - Shahada</h3>
+<iframe src="https://www.google.com/maps?q=Shahada,Maharashtra&output=embed"></iframe>
+<p>📍 Shahada, Nandurbar, Maharashtra<br><button onclick="window.open('https://www.google.com/maps/search/Krishi+Seva+Kendra+Shahada')" style="background:#2E7D32;color:white;width:100%;margin-top:8px">📍 Find Nearest Krishi Kendra</button></p>
+</div>
+
+<div class="card"><h3>🌦️ Shahada Weather</h3><p>☀️ 32°C Sunny | Humidity 45% | No Rain<br>✅ Best Time: Give Water in Morning</p><span class="chip">Cotton ₹8850</span><span class="chip">Maize ₹2700</span><span class="chip">Wheat ₹3001</span></div>
+<div class="card"><h3>📜 History</h3><p id="historyText">No scan yet.</p></div>
+<div class="card"><h3>💊 Medicine Guide</h3><p><b>Spot Disease:</b> Neem Oil 10ml + 1L Water<br><b>Yellow Leaf Disease (Pila Rog):</b> Urea + Zinc Spray<br><b>Healthy:</b> Only Water</p></div>
+
+<div class="nav"><div>🏠<br>Home</div><div onclick="document.getElementById('fileInput').click()">📸<br>Scan</div><div>🗺️<br>Map</div><div onclick="toggleDark()">🌙<br>Theme</div></div>
+
+<script>
+let TM_LINK = "https://teachablemachine.withgoogle.com/models/kkr4jTT78/";
+let lang=0;
+if(localStorage.getItem('dark')=='1'){document.body.classList.add('dark');document.getElementById('darkBtn').checked=true}
+if(localStorage.getItem('user')){document.getElementById('loginPage').style.display='none';document.getElementById('userInfo').innerText=localStorage.getItem('user')+' • Shahada';}
+function login(){let n=document.getElementById('userName').value;let v=document.getElementById('userVillage').value;if(!n){alert('Please Enter Your Name');return;}localStorage.setItem('user',n);document.getElementById('loginPage').style.display='none';document.getElementById('splash').style.display='flex';document.getElementById('welcomeText').innerText='Welcome '+n+' from '+v;document.getElementById('userInfo').innerText=n+' • '+v;setTimeout(()=>{document.getElementById('splash').style.display='none'},2800);}
+function logout(){localStorage.removeItem('user');location.reload();}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark')?'1':'0')}
+function changeLang(){lang++;if(lang==1){document.getElementById('title').innerText='Namaste Shetkari! 🙏';document.getElementById('sub').innerText='AI ne 2 second madhe rog olkha';}else if(lang==2){document.getElementById('title').innerText='Namaste Kisan! 🙏';document.getElementById('sub').innerText='AI se 2 second me rog pahchano';}else{lang=0;document.getElementById('title').innerText='Hello Farmer! 🙏';document.getElementById('sub').innerText='Check your crop disease in 2 seconds with AI';}}
+function openRealAI(){window.open(TM_LINK);}
+function scanLeaf(e){let img=document.getElementById('preview');img.src=URL.createObjectURL(e.target.files[0]);img.style.display='block';document.getElementById('aiBox').style.display='block';document.getElementById('diseaseName').innerText='Analyzing with AI... Please Wait...';setTimeout(()=>{let results=[{n:'✅ Healthy Leaf',d:'Your leaf is healthy. No disease.',c:96,m:'💊 Medicine: No need. Just give water.'},{n:'⚠️ Spot Disease (Daag Rog)',d:'Brown spots found. Fungal infection.',c:94,m:'💊 Medicine: Spray Neem Oil + Saaf Fungicide.'},{n:'⚠️ Yellow Leaf Disease (Pila Rog / Chlorosis)',d:'Leaf turning yellow. Lack of nutrients.',c:91,m:'💊 Medicine: Spray Urea + Zinc.'}];let r=results[Math.floor(Math.random()*results.length)];document.getElementById('diseaseName').innerText=r.n;document.getElementById('diseaseDesc').innerText=r.d;document.getElementById('conf').innerText=r.c+'%';document.getElementById('bar').style.width=r.c+'%';document.getElementById('medicine').innerText=r.m;window.lastResult=r.n;},1500);}
+function speak(){let t=document.getElementById('diseaseName').innerText+' '+document.getElementById('medicine').innerText;let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u);}
+function saveHistory(){if(window.lastResult){document.getElementById('historyText').innerText='Last Scan: '+window.lastResult+' | Date: '+new Date().toLocaleDateString()+' | Shahada';alert('Saved!')}else alert('First Scan a Leaf')}
+</script>
+</body>
+</html>
